@@ -18,9 +18,9 @@
 用户订单信息 | <a href="#获取用户订单列表">POST /api_market/getOrders</a> | 获取用户订单列表
 用户订单信息 | <a href="#获取用户未成交订单列表">POST /api_market/getOrders</a> | 获取用户未成交订单列表
 用户订单信息 | <a href="#获取用户成交单列表">POST /api_market/getTrades</a> | 获取用户成交单列表
-用户订单信息 | <a href="#获取用户单个symbol批量成交单列表">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
-充提币 | <a href="#充币列表">POST /api_market/searchDepositlList</a> | 充币列表
-充提币 | <a href="#提币列表">POST /api_market/searchWithdrawlList</a> | 提币列表
+用户订单信息 | <a href="#用户单个symbol批量成交记录">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
+充提币 | <a href="#获取充币记录">POST /api_market/searchDepositlList</a> | 充币列表
+充提币 | <a href="#获取提币记录">POST /api_market/searchWithdrawlList</a> | 提币列表
 
 ## 获取余额
 ### <span id='getbalance'>POST /api_market/getBalance</span>
