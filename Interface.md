@@ -2,25 +2,25 @@
 
 接口类型 | 请求方法 | 描述
 ---|--- |---
-资产 | <a href="#getBalance">POST /api_market/getBalance</a> | 获取余额
-交易品种信息 | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | 币种精度
-市场行情 | <a href="#apiKline">GET /api_market/apiKline</a> | K线
-市场行情 | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
-市场行情 | <a href="#trade">GET /rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
-市场行情 | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
-市场行情 | <a href="#depth">POST /api_market/market/depth</a> | 市场深度行情（单个symbol）
-用户订单信息 | <a href="#placeOrder">POST /api_market/placeOrder</a> | 下单
-用户订单信息 | <a href="#batchPlaceOrder">POST /api_market/batchPlaceOrder</a> | 批量下单
-用户订单信息 | <a href="#getOrdersByOrderNo">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
-用户订单信息 | <a href="#cancelOrder">POST /api_market/cancelOrder</a> | 取消订单
-用户订单信息 | <a href="#batchCancelOrder">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单（停用）
-用户订单信息 | <a href="#getOrderByOrderNo">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
-用户订单信息 | <a href="#getOrders">POST /api_market/getOrders</a> | 获取用户订单列表
-用户订单信息 | <a href="#getOrders_unsettled">POST /api_market/getOrders</a> | 获取用户未成交订单列表
-用户订单信息 | <a href="#getTrades">POST /api_market/getTrades</a> | 获取用户成交单列表
-用户订单信息 | <a href="#getTrades_single">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
-充提币 | <a href="#searchDepositlList">POST /api_market/searchDepositlList</a> | 充币列表
-充提币 | <a href="#searchWithdrawlList">POST /api_market/searchWithdrawlList</a> | 提币列表
+资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
+交易品种信息 | <a href="#币种精度">POST /api_market/getTokenPrecision</a> | 币种精度
+市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
+市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
+市场行情 | <a href="#单个symbol最新成交记录">GET /rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
+市场行情 | <a href="#单个symbol批量成交记录">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
+市场行情 | <a href="#市场深度行情（单个symbol）">POST /api_market/market/depth</a> | 市场深度行情（单个symbol）
+用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
+用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
+用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
+用户订单信息 | <a href="#取消订单">POST /api_market/cancelOrder</a> | 取消订单
+用户订单信息 | <a href="#根据单号批量取消订单（停用）">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单（停用）
+用户订单信息 | <a href="#获取某一订单">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
+用户订单信息 | <a href="#获取用户订单列表">POST /api_market/getOrders</a> | 获取用户订单列表
+用户订单信息 | <a href="#获取用户未成交订单列表">POST /api_market/getOrders</a> | 获取用户未成交订单列表
+用户订单信息 | <a href="#获取用户成交单列表">POST /api_market/getTrades</a> | 获取用户成交单列表
+用户订单信息 | <a href="#获取用户单个symbol批量成交单列表">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
+充提币 | <a href="#充币列表">POST /api_market/searchDepositlList</a> | 充币列表
+充提币 | <a href="#提币列表">POST /api_market/searchWithdrawlList</a> | 提币列表
 
 ## 获取余额
 ### <span id='getbalance'>POST /api_market/getBalance</span>
