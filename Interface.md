@@ -21,9 +21,11 @@
 用户订单信息 | <a href="#getTrades_single">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
 充提币 | <a href="#searchDepositlList">POST /api_market/searchDepositlList</a> | 充币列表
 充提币 | <a href="#searchWithdrawlList">POST /api_market/searchWithdrawlList</a> | 提币列表
+
 ## <span id='getBalance'>获取余额</span>
 ### POST /api_market/getBalance
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | int | 页码 | | 1~10000
@@ -109,6 +111,7 @@ size | 是 | int | 每页显示数量 | | 1~100
 ## <span id='apiKline'>K线</span>
 ### GET /api_market/apiKline
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 time_type | 是 | string | K线类型 | | 1、5、10、15、30、60、240、1440、10080、43200 
@@ -242,6 +245,7 @@ limit | 是 | string | 数量 | |
 ## <span id='getDataOfTradesLatest'>批量获取单个symbol最近成交记录</span>
 ### POSt /api_market/getDataOfTradesLatest
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -290,6 +294,7 @@ token | 是 | string | 币名 | |
 ## <span id='depth'>单个symbol市场深度行情</span>
 ### POST /api_market/market/depth
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 market | 是 | string | 市场 | | 
@@ -345,6 +350,7 @@ token | 是 | string | 币名 | |
 ## <span id='placeOrder'>下单
 ### POST /api_market/placeOrder
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 market_type | 是 | string | 市场类型 | | 1
@@ -409,6 +415,7 @@ amount | 是 | string | 数量 | |
 ## <span id='batchPlaceOrder'>批量下单</span>
 ### POST /api_market/batchPlaceOrder
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 data | 是 | array | 订单数组 | | 
@@ -513,6 +520,8 @@ data = [
 ```
 ## <span id='getOrdersByOrderNo'>根据单号批量查询订单</span>
 ### POST /api_market/getOrdersByOrderNo
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','2018090313134038386500017345'] | | 
@@ -599,6 +608,7 @@ arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','20
 ## <span id='cancelOrder'>取消订单</span>
 ### POST /api_market/cancelOrder
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_nos | 是 | json   | 订单单号 | | ["2018091315164516313901209422","2018091315164516313901209644"]
@@ -614,6 +624,7 @@ order_nos | 是 | json   | 订单单号 | | ["2018091315164516313901209422","201
 ## <span id='batchCancelOrder'>根据单号批量取消订单</span>
 ### POST /api_market/batchCancelOrder
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_nos | 是 | array | 订单单号数组 | | ['2018090414105069206400047564','2018090414105069206400047211']
@@ -628,6 +639,7 @@ order_nos | 是 | array | 订单单号数组 | | ['2018090414105069206400047564'
 ## <span id='getOrderByOrderNo'>获取某一订单</span>
 ### POST /api_market/getOrderByOrderNo
 **请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_no | 是 | string | 订单单号 | | 
@@ -688,6 +700,8 @@ order_no | 是 | string | 订单单号 | |
 ```
 ## <span id='getOrders'>获取用户订单列表</span>
 ### POST /api_market/getOrders
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -781,6 +795,8 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
 ```
 ## <span id='getOrders_unsettled'>获取用户未成交订单列表</span>
 ### POST /api_market/getOrders
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -870,6 +886,8 @@ status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
 
 ## <span id='getTrades'>获取用户成交单列表</span>
 ### POST /api_market/getTrades
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -959,6 +977,8 @@ end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与sta
 ```
 ## <span id='getTrades_single'>用户单个symbol批量成交记录</span>
 ### POST /api_market/getTrades
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -1182,3 +1202,4 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
             "updated_at": 更新时间
         }
 ```
+
