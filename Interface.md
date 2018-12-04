@@ -13,7 +13,7 @@
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
 用户订单信息 | <a href="#取消订单">POST /api_market/cancelOrder</a> | 取消订单
-用户订单信息 | <a href="#根据单号批量取消订单（停用）">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单（停用）
+用户订单信息 | <a href="#根据单号批量取消订单">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单
 用户订单信息 | <a href="#获取某一订单">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
 用户订单信息 | <a href="#获取用户订单列表">POST /api_market/getOrders</a> | 获取用户订单列表
 用户订单信息 | <a href="#获取用户未成交订单列表">POST /api_market/getOrders</a> | 获取用户未成交订单列表
