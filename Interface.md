@@ -3,12 +3,12 @@
 接口类型 | 请求方法 | 描述
 ---|--- |---
 资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
-交易品种信息 | <a href="#币种精度">POST /api_market/getTokenPrecision</a> | 币种精度
+交易品种信息 | <a href="#所有币种精度">POST /api_market/getTokenPrecision</a> | 所有币种精度
 市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
 市场行情 | <a href="#单个symbol最新成交记录">GET /rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
 市场行情 | <a href="#单个symbol批量成交记录">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
-市场行情 | <a href="#市场深度行情（单个symbol）">POST /api_market/market/depth</a> | 市场深度行情（单个symbol）
+市场行情 | <a href="#单个symbol市场深度行情">POST /api_market/market/depth</a> | 单个symbol市场深度行情
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
@@ -242,7 +242,7 @@ limit | 是 | string | 数量 | |
     }
 ]
 ```
-## <span id='getDataOfTradesLatest'>批量获取单个symbol最近成交记录</span>
+## <span id='getDataOfTradesLatest'>单个symbol批量成交记录</span>
 ### POSt /api_market/getDataOfTradesLatest
 **请求参数**
 
