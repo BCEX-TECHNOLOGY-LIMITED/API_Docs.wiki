@@ -103,8 +103,8 @@ size | 是 | int | 每页显示数量 | | 1~100
 
 ```
     {
-        "calc_precision": 物理精度,
-        "phy_precision":  计算精度,
+        "calc_precision": 计算精度,
+        "phy_precision":  物理精度,
         "biz_precision":  输入精度
     }
 ```
