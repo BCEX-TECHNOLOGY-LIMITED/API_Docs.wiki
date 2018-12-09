@@ -22,8 +22,8 @@
 充提币 | <a href="#获取充币记录">POST /api_market/searchDepositlList</a> | 充币列表
 充提币 | <a href="#获取提币记录">POST /api_market/searchWithdrawlList</a> | 提币列表
 
-## 获取余额
-### <span id='getbalance'>POST /api_market/getBalance</span>
+## <span id='getBalance'>获取余额</span>
+### POST /api_market/getBalance
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -44,6 +44,7 @@ size | 是 | int | 每页显示数量 | | 1~100
                 "user_id": 1,
                 "org_id": 12,
                 "token": "BTC",
+                "token_as": "BTC",
                 "usable": "0",
                 "locked": "0",
                 "total": "0"
@@ -52,6 +53,7 @@ size | 是 | int | 每页显示数量 | | 1~100
                 "user_id": 1,
                 "org_id": 12,
                 "token": "ETH",
+                "token_as": "ETH",
                 "usable": "0",
                 "locked": "0",
                 "total": "0"
@@ -68,6 +70,7 @@ size | 是 | int | 每页显示数量 | | 1~100
                 "user_id": 用户id,
                 "org_id": 机构id,
                 "token": 币名,
+                "token_as": 币种别名（展示名称）,
                 "usable": 可用资产,
                 "locked": 锁定资产,
                 "total": 总资产
@@ -104,8 +107,8 @@ size | 是 | int | 每页显示数量 | | 1~100
 ```
     {
         "calc_precision": 计算精度,
-        "phy_precision":  物理精度,
-        "biz_precision":  输入精度
+        "phy_precision":  提币数量精度,
+        "biz_precision":  委托数量精度
     }
 ```
 ## <span id='apiKline'>K线</span>
@@ -206,7 +209,7 @@ limit | 是 | string | 数量 | |
         ]
 ```
 ## <span id='trade'>单个symbol最新成交记录</span>
-### GET /rtdata/symbol/trade.json
+### GET http://test.static.com/test.openex.top/rtdata/USDT_BTC/trade.json
 **请求参数**
 
 **响应参数**
@@ -242,8 +245,8 @@ limit | 是 | string | 数量 | |
     }
 ]
 ```
-## <span id='getDataOfTradesLatest'>单个symbol批量成交记录</span>
-### POSt /api_market/getDataOfTradesLatest
+## <span id='getDataOfTradesLatest'>批量获取单个symbol最近成交记录</span>
+### POST /api_market/getDataOfTradesLatest
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -258,24 +261,22 @@ token | 是 | string | 币名 | |
 {
     "code": 0,
     "msg": "successful",
-    "data": {
-        "data": [
-            {
-                "id": 1,
-                "created_at": "2018-08-31 10:26:14",
-                "price": "1",
-                "amount": "1",
-                "dominance": "1"
-            },
-            {
-                "id": 2,
-                "created_at": "2018-08-31 10:26:14",
-                "price": "1",
-                "amount": "1",
-                "dominance": "1"
-            }
-        ]
-    }
+    "data": [
+        {
+            "id": 1,
+            "created_at": "2018-08-31 10:26:14",
+            "price": "1",
+            "amount": "1",
+            "dominance": "1"
+        },
+        {
+            "id": 2,
+            "created_at": "2018-08-31 10:26:14",
+            "price": "1",
+            "amount": "1",
+            "dominance": "1"
+        }
+    ]
 }
 ```
 **data说明**
@@ -446,51 +447,48 @@ data = [
 {
     "code": 0,
     "msg": "successful",
-    "data": {
-        "count": 10,
-        "data": [
-            {
-                "id": 1,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017289",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "token": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:40",
-                "updated_at": "2018-09-03 13:13:40"
-            },
-            {
-                "id": 2,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017299",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "token": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:42",
-                "updated_at": "2018-09-03 13:13:42"
-            }
-        ]
-    }
+    "data": [
+        {
+            "id": 1,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017289",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "token": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:40",
+            "updated_at": "2018-09-03 13:13:40"
+        },
+        {
+            "id": 2,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017299",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "token": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:42",
+            "updated_at": "2018-09-03 13:13:42"
+        }
+    ]
 }
 ```
 **data说明**
@@ -531,54 +529,54 @@ arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','20
 {
     "code": 0,
     "msg": "successful",
-    "data": {
-        "count": 10,
-        "data": [
-            {
-                "id": 1,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017289",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "token": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:40",
-                "updated_at": "2018-09-03 13:13:40",
-                "unmatched_amount": "1"
-            },
-            {
-                "id": 2,
-                "status": 1,
-                "type": 1,
-                "market_type": 1,
-                "order_no": "2018090313134038386500017299",
-                "account_id": 6,
-                "user_id": 1,
-                "org_id": 12,
-                "market": "BTC",
-                "token": "ETH",
-                "price": "0.05",
-                "amount": "1",
-                "volume": "0.05",
-                "matched_amount": "0",
-                "matched_volume": "0",
-                "avg_price":"0",
-                "created_at": "2018-09-03 13:13:42",
-                "updated_at": "2018-09-03 13:13:42",
-                "unmatched_amount": "1"
-            }
-        ]
-    }
-}
+    "data": [
+        {
+            "id": 1,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017289",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "market_as": "BTC",
+            "token": "ETH",
+            "token_as": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:40",
+            "updated_at": "2018-09-03 13:13:40",
+            "unmatched_amount": "1"
+        },
+        {
+            "id": 2,
+            "status": 1,
+            "type": 1,
+            "market_type": 1,
+            "order_no": "2018090313134038386500017299",
+            "account_id": 6,
+            "user_id": 1,
+            "org_id": 12,
+            "market": "BTC",
+            "market_as": "BTC",
+            "token": "ETH",
+            "token_as": "ETH",
+            "price": "0.05",
+            "amount": "1",
+            "volume": "0.05",
+            "matched_amount": "0",
+            "matched_volume": "0",
+            "avg_price":"0",
+            "created_at": "2018-09-03 13:13:42",
+            "updated_at": "2018-09-03 13:13:42",
+            "unmatched_amount": "1"
+        }
+    ]
 ```
 **data说明**
 ```
@@ -593,7 +591,9 @@ arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','20
         "org_id": 机构id,
         "user_id": 用户id,
         "market": 市场,
+        "market_as": 市场别名（展示名称）,
         "token": 币名,
+        "token_as": 币种别名（展示名称）,
         "price": 价格,
         "amount": 市场币数额,
         "volume": 交易币数额,
@@ -659,7 +659,9 @@ order_no | 是 | string | 订单单号 | |
         "org_id": 12,
         "user_id": 1,
         "market": "BTC",
+        "market_as": "BTC",
         "token": "ETH",
+        "token_as": "ETH",
         "price": "0.05",
         "amount": "1",
         "volume": "0.05",
@@ -686,7 +688,9 @@ order_no | 是 | string | 订单单号 | |
         "org_id": 机构id,
         "user_id": 用户id,
         "market": 市场,
+        "market_as": 市场别名（展示名称）,
         "token": 币名,
+        "token_as": 币种别名（展示名称）,
         "price": 价格,
         "amount": 市场币数额,
         "volume": 交易币数额,
@@ -731,7 +735,9 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
                 "user_id": 1,
                 "org_id": 12,
                 "market": "BTC",
+                "market_as": "BTC",
                 "token": "ETH",
+                "token_as": "ETH",
                 "price": "0.05",
                 "amount": "1",
                 "volume": "0.05",
@@ -752,7 +758,9 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
                 "user_id": 1,
                 "org_id": 12,
                 "market": "BTC",
+                "market_as": "BTC",
                 "token": "ETH",
+                "token_as": "ETH",
                 "price": "0.05",
                 "amount": "1",
                 "volume": "0.05",
@@ -781,7 +789,9 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
         "org_id": 机构id,
         "user_id": 用户id,
         "market": 市场,
+        "market_as": 市场别名（展示名称）,
         "token": 币名,
+        "token_as": 币种别名（展示名称）,
         "price": 价格,
         "amount": 市场币数额,
         "volume": 交易币数额,
@@ -821,7 +831,9 @@ status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
                 "user_id": 1,
                 "org_id": 12,
                 "market": "BTC",
+                "market_as": "BTC",
                 "token": "ETH",
+                "token_as": "ETH",
                 "price": "0.05",
                 "amount": "1",
                 "volume": "0.05",
@@ -842,7 +854,9 @@ status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
                 "user_id": 1,
                 "org_id": 12,
                 "market": "BTC",
+                "market_as": "BTC",
                 "token": "ETH",
+                "token_as": "ETH",
                 "price": "0.05",
                 "amount": "1",
                 "volume": "0.05",
@@ -871,7 +885,9 @@ status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
         "org_id": 机构id,
         "user_id": 用户id,
         "market": 市场,
+        "market_as": 市场别名（展示名称）,
         "token": 币名,
+        "token_as": 币种别名（展示名称）,
         "price": 价格,
         "amount": 市场币数额,
         "volume": 交易币数额,
@@ -918,8 +934,10 @@ end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与sta
                 "seller_user_id": 2,
                 "org_id": 12,
                 "trade_strategy": 1,
-                "market": "ETH",
-                "token": "BTC",
+                "market": "BTC",
+                "market_as": "BTC",
+                "token": "ETH",
+                "token_as": "ETH",
                 "price": "10.00000000",
                 "amount": "1.00000000",
                 "volume": "1.00000000",
@@ -938,8 +956,10 @@ end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与sta
                 "seller_user_id": 2,
                 "org_id": 12,
                 "trade_strategy": 1,
-                "market": "ETH",
-                "token": "BTC",
+                "market": "BTC",
+                "market_as": "BTC",
+                "token": "ETH",
+                "token_as": "ETH",
                 "price": "10.00000000",
                 "amount": "1.00000000",
                 "volume": "1.00000000",
@@ -966,7 +986,9 @@ end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与sta
             "org_id": 机构id,
             "trade_strategy": 交易类型 1限价交易,
             "market": 市场,
+            "market_as": 市场别名（展示名称）,
             "token": 币名,
+            "token_as": 币种别名（展示名称）,
             "price": 价格,
             "amount": 市场币数额,
             "volume": 交易币数额,
@@ -1007,7 +1029,9 @@ token | 否 | string | 币名 | |
                 "org_id": 12,
                 "trade_strategy": 1,
                 "market": "ETH",
+                "market_as": "ETH",
                 "token": "BTC",
+                "token_as": "BTC",
                 "price": "10.00000000",
                 "amount": "1.00000000",
                 "volume": "1.00000000",
@@ -1027,7 +1051,9 @@ token | 否 | string | 币名 | |
                 "org_id": 12,
                 "trade_strategy": 1,
                 "market": "ETH",
+                "market_as": "ETH",
                 "token": "BTC",
+                "token_as": "BTC",
                 "price": "10.00000000",
                 "amount": "1.00000000",
                 "volume": "1.00000000",
@@ -1054,7 +1080,9 @@ token | 否 | string | 币名 | |
             "org_id": 机构id,
             "trade_strategy": 交易类型 1限价交易,
             "market": 市场,
+            "market": 市场别名（展示名称）,
             "token": 币名,
+            "token_as": 币种名称（展示名称）,
             "price": 价格,
             "amount": 市场币数额,
             "volume": 交易币数额,
@@ -1086,6 +1114,7 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
                 "org_id": 12,
                 "account_id": 1,
                 "token": "BTC",
+                "token_as": "BTC",
                 "amount": "1",
                 "blockchain_tx_id": "ardtyuijuytredsasdfg",
                 "deposit_no": "123456789765432133453",
@@ -1101,6 +1130,7 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
                 "org_id": 12,
                 "account_id": 1,
                 "token": "BTC",
+                "token_as": "BTC",
                 "amount": "2",
                 "blockchain_tx_id": "Awedtyuiuyfgdsa",
                 "deposit_no": "345678985432132446577",
@@ -1122,6 +1152,7 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
             "org_id": 机构id,
             "account_id": 账号id,
             "token": 币名,
+            "token_as": 币种别名（显示名称）,
             "amount": 数量,
             "blockchain_tx_id": txid,
             "deposit_no": 充币单号,
@@ -1156,6 +1187,7 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
                 "account_id": 6,
                 "fee_account_id": 3,
                 "token": "BTC",
+                "token_as": "BTC",
                 "fee_token": "BTC",
                 "protocol": 2,
                 "amount": "",
@@ -1185,6 +1217,7 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
             "account_id": 账号id,
             "fee_account_id": 手续费账号id,
             "token": 币名,
+            "token_as": 币种别名（展示名称）,
             "fee_token": 网络费币名,
             "protocol": 协议,
             "amount": 实际到账数量,
@@ -1202,4 +1235,3 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
             "updated_at": 更新时间
         }
 ```
-
