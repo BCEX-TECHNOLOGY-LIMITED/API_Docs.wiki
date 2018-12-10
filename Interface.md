@@ -2,26 +2,25 @@
 
 接口类型 | 请求方法 | 描述
 ---|--- |---
-资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
-交易品种信息 | <a href="#所有币种精度">POST /api_market/getTokenPrecision</a> | 所有币种精度
-市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
-市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
-市场行情 | <a href="#单个symbol最新成交记录">GET /rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
-市场行情 | <a href="#单个symbol批量成交记录">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
-市场行情 | <a href="#单个symbol市场深度行情">POST /api_market/market/depth</a> | 单个symbol市场深度行情
-用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
-用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
-用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
-用户订单信息 | <a href="#取消订单">POST /api_market/cancelOrder</a> | 取消订单
-用户订单信息 | <a href="#根据单号批量取消订单">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单
-用户订单信息 | <a href="#获取某一订单">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
-用户订单信息 | <a href="#获取用户订单列表">POST /api_market/getOrders</a> | 获取用户订单列表
-用户订单信息 | <a href="#获取用户未成交订单列表">POST /api_market/getOrders</a> | 获取用户未成交订单列表
-用户订单信息 | <a href="#获取用户成交单列表">POST /api_market/getTrades</a> | 获取用户成交单列表
-用户订单信息 | <a href="#用户单个symbol批量成交记录">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
-充提币 | <a href="#获取充币记录">POST /api_market/searchDepositlList</a> | 充币列表
-充提币 | <a href="#获取提币记录">POST /api_market/searchWithdrawlList</a> | 提币列表
-
+资产 | <a href="#getBalance">POST /api_market/getBalance</a> | 获取余额
+交易品种信息 | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | 币种精度
+市场行情 | <a href="#apiKline">GET /api_market/apiKline</a> | K线
+市场行情 | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
+市场行情 | <a href="#trade">GET /rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
+市场行情 | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
+市场行情 | <a href="#depth">POST /api_market/market/depth</a> | 市场深度行情（单个symbol）
+用户订单信息 | <a href="#placeOrder">POST /api_market/placeOrder</a> | 下单
+用户订单信息 | <a href="#batchPlaceOrder">POST /api_market/batchPlaceOrder</a> | 批量下单
+用户订单信息 | <a href="#getOrdersByOrderNo">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
+用户订单信息 | <a href="#cancelOrder">POST /api_market/cancelOrder</a> | 取消订单
+用户订单信息 | <a href="#batchCancelOrder">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单（停用）
+用户订单信息 | <a href="#getOrderByOrderNo">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
+用户订单信息 | <a href="#getOrders">POST /api_market/getOrders</a> | 获取用户订单列表
+用户订单信息 | <a href="#getOrders_unsettled">POST /api_market/getOrders</a> | 获取用户未成交订单列表
+用户订单信息 | <a href="#getTrades">POST /api_market/getTrades</a> | 获取用户成交单列表
+用户订单信息 | <a href="#getTrades_single">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
+充提币 | <a href="#searchDepositlList">POST /api_market/searchDepositlList</a> | 充币列表
+充提币 | <a href="#searchWithdrawlList">POST /api_market/searchWithdrawlList</a> | 提币列表
 ## <span id='getBalance'>获取余额</span>
 ### POST /api_market/getBalance
 **请求参数**
@@ -113,6 +112,7 @@ size | 是 | int | 每页显示数量 | | 1~100
 ```
 ## <span id='apiKline'>K线</span>
 ### GET /api_market/apiKline
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -121,6 +121,7 @@ time_type | 是 | string | K线类型 | | 1、5、10、15、30、60、240、1440
 market | 是 | string | 市场 | | 
 token | 是 | string | 币名 | | 
 limit | 是 | string | 数量 | | 
+
 **响应参数**
 
 ```
@@ -129,6 +130,7 @@ limit | 是 | string | 数量 | |
     "msg": "success",
     "data": [
         {
+            "amount": "1",
             "c_price": "100",
             "o_price": "100",
             "min_price": "100",
@@ -137,6 +139,7 @@ limit | 是 | string | 数量 | |
             "timestamp": 1535618520000
         },
         {
+            "amount": "1",
             "c_price": "100",
             "o_price": "100",
             "min_price": "100",
@@ -152,6 +155,7 @@ limit | 是 | string | 数量 | |
 ```
     "data": [
         {
+            "amount": 交易量,
             "c_price": 收盘价,
             "o_price": 开盘价,
             "min_price": 最低价,
@@ -163,6 +167,7 @@ limit | 是 | string | 数量 | |
 ```
 ## <span id='getTradeLists'>所有symbol24小时行情</span>
 ### GET /rt/getTradeLists
+
 **请求参数**
 
 **响应参数**
@@ -171,19 +176,214 @@ limit | 是 | string | 数量 | |
     "code": 0,
     "msg": "success",
     "data": {
-        "USDT": [
-            {
-                "vol": "7.345",
-                "market": "USDT",
-                "token": "ONT",
-                "amount": "2",
-                "currency": {
-                    "KRW": "2638.4784009881"
+        "main": {
+            "USDT": [
+                {
+                    "id": 10,
+                    "vol": "27337458.015767",
+                    "market": "USDT",
+                    "market_as": "USDT",
+                    "token": "BTC",
+                    "token_as": "BTC",
+                    "amount": "3826.3038",
+                    "max_price": "8002.4452",
+                    "min_price": "5075.06",
+                    "open_price": "6799",
+                    "is_up": "-1",
+                    "prev_price": "6634.66",
+                    "p_precision": "4",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "45768.321",
+                        "KRW": "7447036.4739"
+                    },
+                    "latest_price": "6633.09",
+                    "percent_change": "-0.1348463208"
                 },
-                "max_price": "5",
-                "min_price": "2.345",
-                "latest_price": "2.345",
-                "percent_change": "0.1725"
+                {
+                    "id": 11,
+                    "vol": "607.3851",
+                    "market": "USDT",
+                    "market_as": "USDT",
+                    "token": "ETH",
+                    "token_as": "ETH",
+                    "amount": "2.23",
+                    "max_price": "272.37",
+                    "min_price": "272.37",
+                    "open_price": "272.37",
+                    "is_up": "1",
+                    "prev_price": "228.84",
+                    "p_precision": "4",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "1876.6293",
+                        "KRW": "305349.349473"
+                    },
+                    "latest_price": "272.37",
+                    "percent_change": "0.1902202412"
+                }
+            ],
+            "ETH": [
+                {
+                    "id": 14,
+                    "vol": "0",
+                    "market": "ETH",
+                    "market_as": "ETH",
+                    "token": "QTUM",
+                    "token_as": "QTUM",
+                    "amount": "0",
+                    "max_price": "0.0212",
+                    "min_price": "0.0212",
+                    "open_price": "0.0212",
+                    "is_up": "-1",
+                    "prev_price": "0.0222",
+                    "p_precision": "8",
+                    "n_precision": "4",
+                    "currency": {
+                        "CNY": "16.512424185",
+                        "KRW": "2658.6213073839"
+                    },
+                    "latest_price": "0.0212",
+                    "percent_change": "0"
+                }
+            ]
+        },
+        "hot": [
+            {
+                "id": 14,
+                "vol": "0",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "QTUM",
+                "token_as": "QTUM",
+                "amount": "0",
+                "max_price": "0.0212",
+                "min_price": "0.0212",
+                "open_price": "0.0212",
+                "is_up": "-1",
+                "prev_price": "0.0222",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "16.512424185",
+                    "KRW": "2658.6213073839"
+                },
+                "latest_price": "0.0212",
+                "percent_change": "0"
+            },
+            {
+                "id": 10,
+                "vol": "27337458.015767",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "BTC",
+                "token_as": "BTC",
+                "amount": "3826.3038",
+                "max_price": "8002.4452",
+                "min_price": "5075.06",
+                "open_price": "6799",
+                "is_up": "-1",
+                "prev_price": "6634.66",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "45768.321",
+                    "KRW": "7447036.4739"
+                },
+                "latest_price": "6633.09",
+                "percent_change": "-0.1348463208"
+            }
+        ],
+        "by_percent":[
+            {
+                "id": 11,
+                "vol": "607.3851",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "ETH",
+                "token_as": "ETH",
+                "amount": "2.23",
+                "max_price": "272.37",
+                "min_price": "272.37",
+                "open_price": "272.37",
+                "is_up": "1",
+                "prev_price": "228.84",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "1876.6293",
+                    "KRW": "305349.349473"
+                },
+                "latest_price": "272.37",
+                "percent_change": "0.1902202412"
+            },
+            {
+                "id": 32,
+                "vol": "0.5769332",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "ONT",
+                "token_as": "ONT",
+                "amount": "4",
+                "max_price": "0.1442333",
+                "min_price": "0.1442333",
+                "open_price": "0.1442333",
+                "is_up": "1",
+                "prev_price": "0.1442",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "112.3415769435",
+                    "KRW": "18087.8171987879"
+                },
+                "latest_price": "0.1442333",
+                "percent_change": "0.0002309292"
+            }
+        ],
+        "by_time": [
+            {
+                "id": 14,
+                "vol": "0",
+                "market": "ETH",
+                "market_as": "ETH",
+                "token": "QTUM",
+                "token_as": "QTUM",
+                "amount": "0",
+                "max_price": "0.0212",
+                "min_price": "0.0212",
+                "open_price": "0.0212",
+                "is_up": "-1",
+                "prev_price": "0.0222",
+                "p_precision": "8",
+                "n_precision": "4",
+                "currency": {
+                        "CNY": "16.512424185",
+                    "KRW": "2658.6213073839"
+                },
+                "latest_price": "0.0212",
+                "percent_change": "0"
+            },
+            {
+                "id": 10,
+                "vol": "27337458.015767",
+                "market": "USDT",
+                "market_as": "USDT",
+                "token": "BTC",
+                "token_as": "BTC",
+                "amount": "3826.3038",
+                "max_price": "8002.4452",
+                "min_price": "5075.06",
+                "open_price": "6799",
+                "is_up": "-1",
+                "prev_price": "6634.66",
+                "p_precision": "4",
+                "n_precision": "4",
+                "currency": {
+                    "CNY": "45768.321",
+                    "KRW": "7447036.4739"
+                },
+                "latest_price": "6633.09",
+                "percent_change": "-0.1348463208"
             }
         ]
     }
@@ -192,24 +392,48 @@ limit | 是 | string | 数量 | |
 **data说明**
 
 ```
-"USDT": [ //交易区
-            {
-                "vol": 交易额,
-                "market": 市场,
-                "token": 币名,
-                "amount": 成交两,
-                "currency": { //法币参考价格
-                    "KRW": 韩元
-                },
-                "max_price": 最高价,
-                "min_price": 最低价,
-                "latest_price": 最新价格,
-                "percent_change": 24h涨跌
-            }
-        ]
+{
+    "code":0,
+    "msg":"success",
+    "data"{
+        "main":{
+            "USDT":[ 交易区
+                {
+                    "id": id,
+                    "vol": 交易额,
+                    "market": 市场,
+                    "market_as": 市场展示名称,
+                    "token": 币种,
+                    "token_as": 币种展示名称,
+                    "amount": 交易量,
+                    "max_price": 最高价,
+                    "min_price": 最低价,
+                    "open_price": 开盘价,
+                    "is_up": 是否涨跌 1涨 -1跌,
+                    "prev_price": 上次价格,
+                    "p_precision": 价格精度,
+                    "n_precision": 数量精度,
+                    "currency": { 发币参考，
+                        "CNY":人民币，
+                        "KRW":韩元
+                    },
+                    "latest_price": 最新价格,
+                    "percent_change": 涨跌幅
+                }
+            ],
+            "ETH":[
+            ]
+        },
+        "hot":[],交易量最大的四个交易对
+        "by_percent":[],涨跌幅最大的四个交易对
+        "by_time":[],最新上线的交易对
+    }
+}
+
 ```
 ## <span id='trade'>单个symbol最新成交记录</span>
-### GET http://test.static.com/test.openex.top/rtdata/USDT_BTC/trade.json
+### GET /rtdata/symbol/trade.json
+
 **请求参数**
 
 **响应参数**
@@ -247,6 +471,7 @@ limit | 是 | string | 数量 | |
 ```
 ## <span id='getDataOfTradesLatest'>批量获取单个symbol最近成交记录</span>
 ### POST /api_market/getDataOfTradesLatest
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -255,6 +480,7 @@ page | 是 | string | 页码 | | 1~10000
 size | 是 | string | 每页显示数量 | | 1~100
 market | 是 | string | 市场 | | 
 token | 是 | string | 币名 | | 
+
 **响应参数**
 
 ```
@@ -294,12 +520,14 @@ token | 是 | string | 币名 | |
 ```
 ## <span id='depth'>单个symbol市场深度行情</span>
 ### POST /api_market/market/depth
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 market | 是 | string | 市场 | | 
 token | 是 | string | 币名 | | 
+
 **响应参数**
 
 ```
@@ -350,6 +578,7 @@ token | 是 | string | 币名 | |
 ```
 ## <span id='placeOrder'>下单
 ### POST /api_market/placeOrder
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -360,6 +589,7 @@ token | 是 | string | 币名 | |
 type | 是 | string | 买/卖 | | 1买 2卖 
 price | 是 | string | 价格 | | 
 amount | 是 | string | 数量 | | 
+
 **响应参数**
 
 ```
@@ -415,32 +645,13 @@ amount | 是 | string | 数量 | |
 ```
 ## <span id='batchPlaceOrder'>批量下单</span>
 ### POST /api_market/batchPlaceOrder
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 data | 是 | array | 订单数组 | | 
-**请求参数说明**
-```
-data = [
-    [
-        'market_type' => 1, //市场类型 值为1
-        'market' => 'USDT', //市场  
-        'token' => 'ETH',   //币名
-        'type' => 1,        //类型 1买 2卖
-        'price' => '100',   //价格
-        'amount' => '1'     //数量
-    ],
-    [
-        'market_type' => 1,
-        'market' => 'USDT',
-        'token' => 'BTC',
-        'type' => 1,
-        'price' => '100',
-        'amount' => '1'
-    ]
-]
-```
+
 **响应参数**
 
 ```
@@ -518,11 +729,13 @@ data = [
 ```
 ## <span id='getOrdersByOrderNo'>根据单号批量查询订单</span>
 ### POST /api_market/getOrdersByOrderNo
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','2018090313134038386500017345'] | | 
+
 **响应参数**
 
 ```
@@ -607,11 +820,13 @@ arr_order_no | 是 | array | 状态,格式：['2018090313134038386500017289','20
 ```
 ## <span id='cancelOrder'>取消订单</span>
 ### POST /api_market/cancelOrder
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_nos | 是 | json   | 订单单号 | | ["2018091315164516313901209422","2018091315164516313901209644"]
+
 **响应参数**
 
 ```
@@ -623,11 +838,13 @@ order_nos | 是 | json   | 订单单号 | | ["2018091315164516313901209422","201
 ```
 ## <span id='batchCancelOrder'>根据单号批量取消订单</span>
 ### POST /api_market/batchCancelOrder
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_nos | 是 | array | 订单单号数组 | | ['2018090414105069206400047564','2018090414105069206400047211']
+
 **响应参数**
 
 ```
@@ -638,11 +855,13 @@ order_nos | 是 | array | 订单单号数组 | | ['2018090414105069206400047564'
 ```
 ## <span id='getOrderByOrderNo'>获取某一订单</span>
 ### POST /api_market/getOrderByOrderNo
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 order_no | 是 | string | 订单单号 | | 
+
 **响应参数**
 
 ```
@@ -704,6 +923,7 @@ order_no | 是 | string | 订单单号 | |
 ```
 ## <span id='getOrders'>获取用户订单列表</span>
 ### POST /api_market/getOrders
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -716,6 +936,7 @@ token | 否 | string | 币名 | |
 status | 否 | array | 状态,格式：[0,1,2,3] | | 0取消 1已创建 2撮合中 3已完成
 begin_time | 否 | string | 开始时间， 例2018-08-20 00:00:00； 必须与end_time结合使用| | 
 end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与start_time结合使用 | | 
+
 **响应参数**
 
 ```
@@ -805,6 +1026,7 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
 ```
 ## <span id='getOrders_unsettled'>获取用户未成交订单列表</span>
 ### POST /api_market/getOrders
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -812,6 +1034,7 @@ end_time | 否 | string | 结束时间， 例2018-08-21 23:59:59；必须与star
 page | 是 | string | 页码 | | 1~10000
 size | 是 | string | 每页显示数量 | | 1~100
 status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
+
 **响应参数**
 
 ```
@@ -902,6 +1125,7 @@ status | 否 | array | 状态(1未撮合 2撮合中) | | [1,2]
 
 ## <span id='getTrades'>获取用户成交单列表</span>
 ### POST /api_market/getTrades
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -913,6 +1137,7 @@ market | 否 | string | 市场 | |
 token | 否 | string | 币名 | | 
 begin_time | 否 | string | 开始时间， 例2018-08-20 17:59:33； 必须与end_time结合使用 | | 
 end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与start_time结合使用 | | 
+
 **响应参数**
 
 ```
@@ -999,6 +1224,7 @@ end_time | 否 | string | 结束时间， 例2018-08-31 17:59:33； 必须与sta
 ```
 ## <span id='getTrades_single'>用户单个symbol批量成交记录</span>
 ### POST /api_market/getTrades
+
 **请求参数**
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
@@ -1007,6 +1233,7 @@ page | 是 | string | 页码 | | 1~10000
 size | 是 | string | 每页显示数量 | | 1~100
 market | 否 | string | 市场 | | 
 token | 否 | string | 币名 | | 
+
 **响应参数**
 
 ```
@@ -1093,6 +1320,9 @@ token | 否 | string | 币名 | |
 ```
 ## <span id='searchDepositList'>获取充币记录</span>
 ### POST /api_market/searchDepositList
+
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -1100,6 +1330,7 @@ size | 是 | string | 每页显示数量 | | 1~100
 token | 是 | string | 币名，可为空 | | 
 begin_time | 是 | string | 开始时间， 例2018-08-20 17:59:33，可为空；必须与end_time结合使用 | | 
 end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；必须与start_time结合使用 | | 
+
 **响应参数**
 
 ```
@@ -1165,6 +1396,9 @@ end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；�
 ```
 ## <span id='searchWithdrawalList'>获取提币记录</span>
 ### POST /api_market/searchWithdrawalList
+
+**请求参数**
+
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
 page | 是 | string | 页码 | | 1~10000
@@ -1172,6 +1406,7 @@ size | 是 | string | 每页显示数量 | | 1~100
 token | 是 | string | 币名，可为空 | | 
 begin_time | 是 | string | 开始时间， 例2018-08-20 17:59:33，可为空；必须与end_time结合使用 | | 
 end_time | 是 | string | 结束时间， 例2018-08-31 17:59:33，可为空；必须与start_time结合使用 | | 
+
 **响应参数**
 
 ```
