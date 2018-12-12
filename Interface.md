@@ -166,7 +166,7 @@ limit | 是 | string | 数量 | |
     ]
 ```
 ## <span id='getTradeLists'>所有symbol24小时行情</span>
-### GET /rt/getTradeLists
+### GET /api_market/getTradeLists
 
 **请求参数**
 
