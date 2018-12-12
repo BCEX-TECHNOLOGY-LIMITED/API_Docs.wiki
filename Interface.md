@@ -2,7 +2,7 @@
 
 接口类型 | 请求方法 | 描述
 ---|--- |---
-资产 | <a href="#getBalance">POST /api_market/getBalance</a> | 获取余额
+资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
 交易品种信息 | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | 币种精度
 市场行情 | <a href="#apiKline">GET /api_market/apiKline</a> | K线
 市场行情 | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
