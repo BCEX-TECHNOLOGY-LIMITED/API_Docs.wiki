@@ -6,7 +6,7 @@
 交易品种信息 | <a href="#getTokenPrecision">POST /api_market/getTokenPrecision</a> | 币种精度
 市场行情 | <a href="#apiKline">GET /api_market/apiKline</a> | K线
 市场行情 | <a href="#getTradeLists">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
-市场行情 | <a href="#trade">GET http://static.exas.ai/api.q.bcex.top/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
+市场行情 | <a href="#trade">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
 市场行情 | <a href="#getDataOfTradesLatest">POST /api_market/getDataOfTradesLatest</a> | 单个symbol批量成交记录
 市场行情 | <a href="#depth">POST /api_market/market/depth</a> | 市场深度行情（单个symbol）
 用户订单信息 | <a href="#placeOrder">POST /api_market/placeOrder</a> | 下单
@@ -432,10 +432,13 @@ limit | 是 | string | 数量 | |
 
 ```
 ## <span id='trade'>单个symbol最新成交记录</span>
-### GET http://static.exas.ai/api.q.bcex.top/rtdata/symbol/trade.json
+### GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json
 
 **请求参数**
-
+举例：
+```
+http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
+```
 **响应参数**
 
 ```
