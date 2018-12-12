@@ -3,7 +3,7 @@
 接口类型 | 请求方法 | 描述
 ---|--- |---
 资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
-交易品种信息 | <a href="#币种精度">POST /api_market/getTokenPrecision</a> | 币种精度
+交易品种信息 | <a href="#所有币种精度">POST /api_market/getTokenPrecision</a> | 所有币种精度
 市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
 市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
@@ -13,14 +13,14 @@
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
 用户订单信息 | <a href="#取消订单">POST /api_market/cancelOrder</a> | 取消订单
-用户订单信息 | <a href="#根据单号批量取消订单（停用）">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单（停用）
+用户订单信息 | <a href="#根据单号批量取消订单">POST /api_market/batchCancelOrder </a>| 根据单号批量取消订单
 用户订单信息 | <a href="#获取某一订单">POST /api_market/getOrderByOrderNo</a> | 获取某一订单
 用户订单信息 | <a href="#获取用户订单列表">POST /api_market/getOrders</a> | 获取用户订单列表
 用户订单信息 | <a href="#获取用户未成交订单列表">POST /api_market/getOrders</a> | 获取用户未成交订单列表
 用户订单信息 | <a href="#获取用户成交单列表">POST /api_market/getTrades</a> | 获取用户成交单列表
-用户订单信息 | <a href="#获取用户单个symbol批量成交单列表">POST /api_market/getTrades</a> | 获取用户单个symbol批量成交单列表
-充提币 | <a href="#充币列表">POST /api_market/searchDepositlList</a> | 充币列表
-充提币 | <a href="#提币列表">POST /api_market/searchWithdrawlList</a> | 提币列表
+用户订单信息 | <a href="#用户单个symbol批量成交记录">POST /api_market/getTrades</a> | 用户单个symbol批量成交记录
+充提币 | <a href="#获取充币记录">POST /api_market/searchDepositlList</a> | 获取充币记录
+充提币 | <a href="#获取提币记录">POST /api_market/searchWithdrawlList</a> | 获取提币记录
 ## <span id='getBalance'>获取余额</span>
 ### POST /api_market/getBalance
 **请求参数**
