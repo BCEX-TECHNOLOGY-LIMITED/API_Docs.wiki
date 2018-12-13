@@ -84,20 +84,34 @@ size | 是 | string| 每页显示数量 | | 1~100
 
 ```
 {
-    "USDT": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
-    },
-    "BTC": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
-    },
-    "ETH": {
-        "phy_precision": 8,
-        "calc_precision": 8,
-        "biz_precision": 4
+    "code": 0,
+    "msg": "Operational success",
+    "data": {
+        "BTC": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "ETH": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "EOS": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "USDT": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        },
+        "QTUM": {
+            "calc_precision": 4,
+            "biz_precision": 8,
+            "phy_precision": 8
+        }
     }
 }
 ```
