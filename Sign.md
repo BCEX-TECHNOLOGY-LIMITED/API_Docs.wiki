@@ -90,8 +90,10 @@ sign=c6jVyjdQ%2BKX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8X
     $params['sign'] = $sign;
 
 ```
-**python生成代码示例：**
+
 ```
+#python代码
+
 # -*- coding: utf-8 -*-
 
 import base64
