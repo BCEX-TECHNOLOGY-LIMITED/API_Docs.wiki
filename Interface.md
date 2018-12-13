@@ -8,7 +8,7 @@
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
 市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">POST /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
-市场行情 | <a href="#市场深度行情（单个symbol）">POST /api_market/market/depth</a> | 单个symbol市场深度行情
+市场行情 | <a href="#单个symbol市场深度行情">POST /api_market/market/depth</a> | 单个symbol市场深度行情
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
