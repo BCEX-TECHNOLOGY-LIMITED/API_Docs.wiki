@@ -9,6 +9,7 @@
 市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">POST /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
 市场行情 | <a href="#单个symbol市场深度行情">POST /api_market/market/depth</a> | 单个symbol市场深度行情
+市场行情 | <a href="#单个symbol牌价信息">POST /api_market/getLatestPrice</a> | 单个symbol牌价信息
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
@@ -589,6 +590,91 @@ token | 是 | string | 币名 | |
         ]
 }
 ```
+
+## <span id='depth'>单个symbol牌价信息</span>
+### POST /api_market/market/getLatestPrice
+
+**请求参数**
+
+参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
+---|---|---|---|---|---
+market | 是 | string | 市场 | | 
+token | 是 | string | 币名 | | 
+
+**响应参数**
+
+```
+{
+	"code": 0,
+	"msg": "success",
+	"data": {
+		"buy": {
+			"orders": [{
+				"price": "270.99",
+				"exchange": {
+					"CNY": "6.9",
+					"KRW": "1122.71"
+				},
+				"fiat": "CNY",
+				"percent_change": "",
+				"amount": "2",
+				"matching_amount": "2",
+				"matched_amount": "0"
+			}, {
+				"price": "99",
+				"exchange": {
+					"CNY": "6.9",
+					"KRW": "1122.71"
+				},
+				"fiat": "CNY",
+				"percent_change": "",
+				"amount": "1",
+				"matching_amount": "1",
+				"matched_amount": "0"
+			}],
+			"best_price": "270.99",
+			"max_amount": "2"
+		},
+		"sell": {
+			"orders": [],
+			"best_price": "0",
+			"max_amount": "0"
+		}
+	}
+}
+```
+**data说明**
+
+```
+{
+	"code": 0,
+	"msg": "success",
+	"data": {
+		"buy": { //买
+			"orders": [{ //订单列表
+				"price": //价格
+				"exchange": { // 兑换为法币
+					"CNY" //人民币
+					"KRW" //韩元
+				},
+				"fiat" //
+				"percent_change": //涨跌幅
+				"amount": //委托量
+				"matching_amount": //未成交数量
+				"matched_amount":  //已成交数量
+			}],
+			"best_price": //买入的最高价
+			"max_amount": //委托的最大量
+		},
+		"sell": { //卖
+			"orders": [], //订单列表
+			"best_price": //卖出的最低价
+			"max_amount": //委托的最大量
+		}
+	}
+}
+```
+
 ## <span id='placeOrder'>下单
 ### POST /api_market/placeOrder
 
