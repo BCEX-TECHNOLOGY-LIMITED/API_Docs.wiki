@@ -1,4 +1,5 @@
 ## 注意事项
+ - 请务必在header中设置User-Agent为：User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/39.0.2171.71 Safari/537.36。
  - 文档中所有接口参数中出现的'symbol'，需使用交易对替换，symbol 规则：
    基础币种+计价币种。如BTC/USDT，symbol为BTC_USDT。
  - 请求需page、size参数的接口，返回值中包含 count 字段，其值为符合条件的所有数据条目数，并不代表本次返回数据条目数。
