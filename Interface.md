@@ -3,13 +3,13 @@
 接口类型 | 请求方法 | 描述
 ---|--- |---
 资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
-交易品种信息 | <a href="#所有币种精度">POST /api_market/getTokenPrecision</a> | 所有币种精度
+交易品种信息 | <a href="#所有币种精度">GET /api_market/getTokenPrecision</a> | 所有币种精度
 市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
-市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情
+市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
 市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
-市场行情 | <a href="#批量获取单个symbol最近成交记录">POST /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
-市场行情 | <a href="#单个symbol市场深度行情">POST /api_market/market/depth</a> | 单个symbol市场深度行情
-市场行情 | <a href="#单个symbol牌价信息">POST /api_market/getLatestPrice</a> | 单个symbol牌价信息
+市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
+市场行情 | <a href="#单个symbol市场深度行情">GET /api_market/market/depth</a> | 单个symbol市场深度行情
+市场行情 | <a href="#单个symbol牌价信息">GET /api_market/getLatestPrice</a> | 单个symbol牌价信息
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
 用户订单信息 | <a href="#根据单号批量查询订单">POST /api_market/getOrdersByOrderNo</a> | 根据单号批量查询订单
@@ -78,7 +78,7 @@ size | 是 | string| 每页显示数量 | | 1~100
         ]
 ```
 ## <span id='getTokenPrecision'>所有币种精度<span>
-### POST /api_market/getTokenPrecision
+### GET /api_market/getTokenPrecision
 **请求参数**
 
 **响应参数**
@@ -180,7 +180,7 @@ limit | 是 | string | 数量 | |
         }
     ]
 ```
-## <span id='getTradeLists'>所有symbol24小时行情</span>
+## <span id='getTradeLists'>所有symbol24小时行情(请求需携带api_key)</span>
 ### GET /api_market/getTradeLists
 
 **请求参数**
@@ -488,7 +488,7 @@ http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
 ]
 ```
 ## <span id='getDataOfTradesLatest'>批量获取单个symbol最近成交记录</span>
-### POST /api_market/getDataOfTradesLatest
+### GET /api_market/getDataOfTradesLatest
 
 **请求参数**
 
@@ -537,7 +537,7 @@ token | 是 | string | 币名 | |
    ]
 ```
 ## <span id='depth'>单个symbol市场深度行情</span>
-### POST /api_market/market/depth
+### GET /api_market/market/depth
 
 **请求参数**
 
@@ -592,7 +592,7 @@ token | 是 | string | 币名 | |
 ```
 
 ## <span id='depth'>单个symbol牌价信息</span>
-### POST /api_market/market/getLatestPrice
+### GET /api_market/market/getLatestPrice
 
 **请求参数**
 
