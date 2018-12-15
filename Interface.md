@@ -6,7 +6,7 @@
 交易品种信息 | <a href="#所有币种精度">GET /api_market/getTokenPrecision</a> | 所有币种精度
 市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
-市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
+市场行情 | <a href="#单个symbol最新成交记录">GET /api_market/getLatestTradeByPair</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
 市场行情 | <a href="#单个symbol市场深度行情">GET /api_market/market/depth</a> | 单个symbol市场深度行情
 市场行情 | <a href="#单个symbol牌价信息">GET /api_market/getLatestPrice</a> | 单个symbol牌价信息
@@ -448,13 +448,15 @@ limit | 是 | string | 数量 | |
 
 ```
 ## <span id='trade'>单个symbol最新成交记录</span>
-### GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json
+### GET /api_market/getLatestTradeByPair
 
 **请求参数**
-举例：
-```
-http://static.exas.ai/www.exas.ai/rtdata/USDT_BTC/trade.json
-```
+
+参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
+---|---|---|---|---|---
+market | 是 | string | 市场 | | 
+token | 是 | string | 币名 | | 
+
 **响应参数**
 
 ```
