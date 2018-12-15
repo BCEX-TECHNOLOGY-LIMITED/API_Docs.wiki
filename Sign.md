@@ -99,9 +99,17 @@ sign=c6jVyjdQ%2BKX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8X
 import base64
 import collections
 import json
+import requests
+from requests import Session
 
 #需要先安装：pip install pyOpenSSL
 from OpenSSL import crypto
+
+try:
+    import urllib.parse as _urlencode    # Python 3
+except ImportError:
+    import urllib as _urlencode          # Python 2
+
 
 params = {
     'page' : '1',
@@ -126,14 +134,30 @@ p3PeSSbGpvjCfph+Wu5cxVjQ1RpZYZ0qeW29smDT7u8ngnLsqB/vfQJBAJwsJYVC
 84m43hIAVLHj7eM=
 -----END PRIVATE KEY-----'''
 
+
 query = collections.OrderedDict(sorted(params.items(), key=lambda t: t[0]))
 json_str = json.dumps(query, separators=(',', ':'))
 key = crypto.load_privatekey(crypto.FILETYPE_PEM, secret)
 signature_base64 = base64.b64encode(crypto.sign(key, bytes(json_str, encoding = "utf8"), 'RSA-SHA1'))
 signature_str_tmp = str(signature_base64, encoding='utf-8')
-query['sign'] = signature_str_tmp
+query['sign'] = _urlencode.quote(signature_str_tmp, safe="~()*!.'")
 body = json.dumps(query, separators=(',', ':'))
-
 print (body)
-# {"api_key":"eb4f25dd532c14cee5e9b0301c8d4671","page":"1","size":"10","sign":"c6jVyjdQ+KX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8Xt39mkQYPaH/Tt8eLqZf8QlUPIigy3MlKzq/BTDzXkJc4vna9ltT42W6ePwNi9q3Otm6FK6gMhiXqWwwUwa7OciHjYYehEomzoo="}
+print ()
+#{"api_key":"eb4f25dd532c14cee5e9b0301c8d4671","page":"1","size":"10","sign":"c6jVyjdQ%2BKX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8Xt39mkQYPaH%2FTt8eLqZf8QlUPIigy3MlKzq%2FBTDzXkJc4vna9ltT42W6ePwNi9q3Otm6FK6gMhiXqWwwUwa7OciHjYYehEomzoo%3D"}
 
+
+url = 'http://api.bcex.top/api_market/getBalance'
+headers = {
+    'Content-Type': 'application/json',
+}
+
+r = requests.post(url, headers=headers, data=body)
+
+print (r)
+#<Response [200]>
+
+print (r.text)
+#{"code":0,"msg":"\u64cd\u4f5c\u6210\u529f","data":{"count":5,"data":[{"user_id":352,"org_id":9,"token":"EOS","usable":"0","locked":"0","total":"0","token_as":"EOS"},{"user_id":352,"org_id":9,"token":"ETH","usable":"0","locked":"0","total":"0","token_as":"ETH"},{"user_id":352,"org_id":9,"token":"ONT","usable":"0","locked":"0","total":"0","token_as":"ONT"},{"user_id":352,"org_id":9,"token":"QTUM","usable":"0","locked":"0","total":"0","token_as":"QTUM"},{"user_id":352,"org_id":9,"token":"USDT","usable":"162449.02927762","locked":"2615.345","total":"165064.37427762","token_as":"USDT"}]}}
+
+```
