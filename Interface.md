@@ -5,7 +5,7 @@
 资产 | <a href="#获取余额">POST /api_market/getBalance</a> | 获取余额
 交易品种信息 | <a href="#所有币种精度">GET /api_market/getTokenPrecision</a> | 所有币种精度
 市场行情 | <a href="#K线">GET /api_market/apiKline</a> | K线
-市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
+市场行情 | <a href="#所有symbol24小时行情(请求需携带api_key)">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
 市场行情 | <a href="#单个symbol最新成交记录">GET http://static.exas.ai/www.exas.ai/rtdata/symbol/trade.json</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
 市场行情 | <a href="#单个symbol市场深度行情">GET /api_market/market/depth</a> | 单个symbol市场深度行情
