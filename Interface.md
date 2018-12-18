@@ -595,7 +595,7 @@ token | 是 | string | 币名 | |
 ```
 
 ## <span id='depth'>单个symbol牌价信息</span>
-### GET /api_market/market/getLatestPrice
+### GET /api_market/getLatestPrice
 
 **请求参数**
 
