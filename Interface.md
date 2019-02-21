@@ -540,7 +540,7 @@ token | 是 | string | 币名 | |
       }
    ]
 ```
-## <span id='depth'>单个symbol市场深度行情</span>
+## <span id='depth'>单个symbol市场深度行情(停用)</span>
 ### GET /api_market/market/depth
 
 **请求参数**
