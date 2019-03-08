@@ -661,7 +661,7 @@ token | 是 | string | 币名 | |
 					"CNY" //人民币
 					"KRW" //韩元
 				},
-				"fiat" //
+				"fiat" //法币币种
 				"percent_change": //涨跌幅
 				"amount": //委托量
 				"matching_amount": //未成交数量
