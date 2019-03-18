@@ -3,3 +3,4 @@
  - BCEX站请求地址为：api.bcex.vip/。
  - OAX站请求地址为：api.oax.com/。
  - OKUBIT站请求地址为：api.okubit.com/。
+ - KOREA站请求地址为：api.bcex.kr/。
