@@ -596,7 +596,7 @@ token | 是 | string | 币名 | |
 }
 ```
 ## <span id='buyAndSellOnePrice'>单个symbol买一卖一</span>
-### GET api_market/buyAndSellOnePrice
+### GET /api_market/buyAndSellOnePrice
 
 **请求参数**
 
