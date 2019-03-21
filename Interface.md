@@ -9,6 +9,7 @@
 市场行情 | <a href="#单个symbol最新成交记录">GET /api_market/getLatestTradeByPair</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
 市场行情 | <a href="#单个symbol市场深度行情">GET /api_market/market/depth</a> | 单个symbol市场深度行情
+市场行情 | <a href="#单个symbol买一卖一">GET /api_market/buyAndSellOnePrice</a> | 单个symbol买一卖一
 市场行情 | <a href="#单个symbol牌价信息">GET /api_market/getLatestPrice</a> | 单个symbol牌价信息
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
 用户订单信息 | <a href="#批量下单">POST /api_market/batchPlaceOrder</a> | 批量下单
@@ -594,7 +595,32 @@ token | 是 | string | 币名 | |
         ]
 }
 ```
+## <span id='buyAndSellOnePrice'>单个symbol买一卖一</span>
+### GET api_market/buyAndSellOnePrice
 
+**请求参数**
+
+参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
+---|---|---|---|---|---
+market | 是 | string | 市场 | | 
+token | 是 | string | 币名 | | 
+
+**响应参数**
+
+```
+{
+    "buy": "0.02657781",
+    "sell": "1.1998887"
+}
+```
+**data说明**
+
+```
+{
+    "buy": "0.02657781", //买的高价
+    "sell": "1.1998887"  //卖的最低价
+}
+```
 ## <span id='depth'>单个symbol牌价信息</span>
 ### GET /api_market/getLatestPrice
 
