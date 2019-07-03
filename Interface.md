@@ -476,8 +476,8 @@ limit | 是 | string | 数量 | |
 
 参数名称 | 是否必须 | 数据类型 | 描述 | 默认值 | 取值范围
 ---|---|---|---|---|---
-market | 是 | string | 市场 | | 
-token | 是 | string | 币名 | | 
+market | 是 | string | 市场、例如：USDT | | 
+token | 是 | string | 币名、例如：ETH | | 
 
 **响应参数**
 
