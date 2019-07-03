@@ -479,7 +479,7 @@ limit | 是 | string | 数量 | |
 market | 是 | string | 市场、例如：USDT | | 
 token | 是 | string | 币名、例如：ETH | | 
 
-**响应参数**
+**响应参数(默认100条)**
 
 ```
 [
