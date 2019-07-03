@@ -8,7 +8,7 @@
 市场行情 | <a href="#所有symbol24小时行情">GET /api_market/getTradeLists</a> | 所有symbol24小时行情(请求需携带api_key)
 市场行情 | <a href="#单个symbol最新成交记录">GET /api_market/getLatestTradeByPair</a> | 单个symbol最新成交记录
 市场行情 | <a href="#批量获取单个symbol最近成交记录">GET /api_market/getDataOfTradesLatest</a> | 批量获取单个symbol最近成交记录
-市场行情 | <a href="#单个symbol市场深度行情(order book)">GET /api_market/market/depth</a> | 单个symbol市场深度行情(order book)
+市场行情 | <a href="#单个symbol市场深度行情(order-book)">GET /api_market/market/depth</a> | 单个symbol市场深度行情(order book)
 市场行情 | <a href="#单个symbol买一卖一">GET /api_market/buyAndSellOnePrice</a> | 单个symbol买一卖一
 市场行情 | <a href="#单个symbol牌价信息">GET /api_market/getLatestPrice</a> | 单个symbol牌价信息
 用户订单信息 | <a href="#下单">POST /api_market/placeOrder</a> | 下单
