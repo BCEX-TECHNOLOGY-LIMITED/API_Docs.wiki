@@ -1,5 +1,10 @@
 ## 生成签名
- 按照ASCII码的顺序对参数名进行排序，转化为json字符串，使用私钥签名，得到签名计算结果进行 Base64编码，然后进行url编码。以查询资产余额接口为例进行说明
+ 使用RSA方式生成签名。具体步骤为：
+（1）按照ASCII码的顺序对参数名进行排序；
+（2）将参数转化为json字符串；
+（3）使用私钥生成签名，采用算法为sha1；
+（4）对签名计算结果进行 Base64编码，然后进行url编码。
+以下为示例：
 
 请求参数：
 ```
@@ -17,7 +22,7 @@ size=10
 ```
 {"api_key":"eb4f25dd532c14cee5e9b0301c8d4671","page":"1","size":"10"}
 ```
-计算签名，将参数字符串、私钥传入加密函数，用sha1算法生成签名，计算结果并进行Base64编码：
+生成签名并对计算结果并进行Base64编码：
 ```
 c6jVyjdQ+KX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8Xt39mkQYPaH/Tt8eLqZf8QlUPIigy3MlKzq/BTDzXkJc4vna9ltT42W6ePwNi9q3Otm6FK6gMhiXqWwwUwa7OciHjYYehEomzoo=
 ```
