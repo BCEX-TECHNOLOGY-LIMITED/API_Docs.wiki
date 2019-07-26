@@ -154,3 +154,66 @@ sign=c6jVyjdQ%2BKX5oDZGDOr0phH0JZPCZ4lgxva7iwPr2J9cHsCVNhJEmnUzHIYIUlemzSreXzl8X
    
 
 ```
+
+```
+//NodeJs代码
+var http = require('http');
+var fs = require('fs');
+var crypto = require('crypto');
+var urlencode = require('urlencode');
+var qs = require('querystring');
+
+const privateKey = fs.readFileSync('./private_key.pem').toString();
+
+var params = {
+    api_key:'eb4f25dd532c14cee5e9b0301c8d4671',
+    page:'1',
+    size:'10'
+}
+
+var options = {
+    hostname: 'api.bcex.vip',
+    path: '/api_market/getBalance',
+    method: 'POST',
+    headers: {
+        'Content-Type':'application/json',
+    }
+};
+
+var req = http.request(options, function (res) {
+    console.log('STATUS: ' + res.statusCode);
+    //console.log('HEADERS: ' + JSON.stringify(res.headers));
+    res.setEncoding('utf8');
+    res.on('data', function (chunk) {
+        console.log('BODY: ' + chunk);
+    });
+});
+
+req.on('error', function (e) {
+    console.log('problem with request: ' + e.message);
+});
+
+req.write(qs.stringify(sign(params)));
+
+req.end();
+
+function sign(data){
+    data = objKeySort(data);
+    var sign = crypto.createSign('sha1');
+    sign.update(JSON.stringify(data));
+    var sig = sign.sign(privateKey, 'base64');
+    sigData =  urlencode(sig);
+    console.log(sigData);return;
+    data.sign = sigData;
+    return data;
+}
+
+function objKeySort(arys) {
+    var newkey = Object.keys(arys).sort();
+    var newObj = {};
+    for(var i = 0; i < newkey.length; i++) {
+        newObj[newkey[i]] = arys[newkey[i]];
+    }
+    return newObj;
+}
+```
