@@ -203,7 +203,6 @@ function sign(data){
     sign.update(JSON.stringify(data));
     var sig = sign.sign(privateKey, 'base64');
     sigData =  urlencode(sig);
-    console.log(sigData);return;
     data.sign = sigData;
     return data;
 }
