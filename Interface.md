@@ -509,10 +509,10 @@ token | 是 | string | 币名、例如：ETH | |
     {
         "created_at": 创建时间,
         "price": 价格,
-        "amount": 交易币数额,
-        "volume": 市场币数额,
+        "amount": 成交额,
+        "volume": 成交量,
         "dominance":主动成交方 1:买方 2:卖方,
-        "trade_no":成交单号,
+        "trade_no":单号,
         "sorting":排序字段
     }
 ]
