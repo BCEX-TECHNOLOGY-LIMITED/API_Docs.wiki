@@ -483,19 +483,19 @@ token | 是 | string | 币名、例如：ETH | |
 [
     {
         "created_at": "2018-08-31 11:26:10",
-        "price": "1",
-        "amount": "0",
-        "volume": "0",
-        "dominance": 2,
+        "price":"1",
+        "amount":"0",
+        "volume":"0",
+        "dominance":2,
         "trade_no":"2018080108323947697492867430",
         "sorting":1564648359.14661
     },
     {
         "created_at": "2018-08-31 10:26:14",
-        "price": "1",
-        "amount": "1",
-        "volume": "1",
-        "dominance": 1,
+        "price":"1",
+        "amount":"1",
+        "volume":"1",
+        "dominance":1,
         "trade_no":"2018080108320782283292865987",
         "sorting":1564648327.585736
         
@@ -541,14 +541,14 @@ token | 是 | string | 币名 | |
             "created_at": "2018-08-31 10:26:14",
             "price": "1",
             "amount": "1",
-            "dominance": "1"
+            "dominance": 1
         },
         {
             "id": 2,
             "created_at": "2018-08-31 10:26:14",
             "price": "1",
             "amount": "1",
-            "dominance": "1"
+            "dominance": 1
         }
     ]
 }
