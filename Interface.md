@@ -486,14 +486,19 @@ token | 是 | string | 币名、例如：ETH | |
         "price": "1",
         "amount": "0",
         "volume": "0",
-        "dominance": "2"
+        "dominance": 2,
+        "trade_no":"2018080108323947697492867430",
+        "sorting":1564648359.14661
     },
     {
         "created_at": "2018-08-31 10:26:14",
         "price": "1",
         "amount": "1",
         "volume": "1",
-        "dominance": "1"
+        "dominance": 1,
+        "trade_no":"2018080108320782283292865987",
+        "sorting":1564648327.585736
+        
     }
 ]
 ```
@@ -506,7 +511,9 @@ token | 是 | string | 币名、例如：ETH | |
         "price": 价格,
         "amount": 交易币数额,
         "volume": 市场币数额,
-        "dominance":主动成交方 1买方 2卖方
+        "dominance":主动成交方 1:买方 2:卖方,
+        "trade_no":成交单号,
+        "sorting":排序字段
     }
 ]
 ```
